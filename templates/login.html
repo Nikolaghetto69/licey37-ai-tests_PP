@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8"><title>Вход в систему</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #ecf0f1; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; }
+        .container { background: white; padding: 40px; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); width: 100%; max-width: 400px; }
+        h2 { text-align: center; color: #2c3e50; }
+        input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #bdc3c7; border-radius: 4px; box-sizing: border-box; }
+        button { width: 100%; padding: 10px; background: #2980b9; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; margin-top: 10px; }
+        button:hover { background: #3498db; }
+        .error { color: #e74c3c; text-align: center; margin-bottom: 10px; }
+        .divider { text-align: center; margin: 20px 0; color: #7f8c8d; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Лицей 37: Тестирование</h2>
+        {% if error %}<div class="error">{{ error }}</div>{% endif %}
+
+        <form method="POST" action="/login/teacher">
+            <input type="text" name="login" placeholder="Логин учителя (admin)" required>
+            <input type="password" name="password" placeholder="Пароль (123)" required>
+            <button type="submit">Вход для учителя</button>
+        </form>
+
+        <div class="divider">или</div>
+
+        <form method="POST" action="/login/student">
+            <input type="text" name="student_code" placeholder="ID ученика (например, 8А-12)" required>
+            <button type="submit" style="background: #27ae60;">Вход для ученика</button>
+        </form>
+    </div>
+</body>
+</html>
